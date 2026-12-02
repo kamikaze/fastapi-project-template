@@ -6,8 +6,8 @@ services:
     image: fastapi-project-template
     container_name: fastapi-project-template-alembic
 
-#    volumes:
-#      - ../..:/workspaces:cached
+    #    volumes:
+    #      - ../..:/workspaces:cached
 
     command: [ "python3", "-m", "alembic", "upgrade", "head" ]
     environment:
@@ -24,8 +24,8 @@ services:
     image: fastapi-project-template
     container_name: fastapi-project-template
 
-#    volumes:
-#      - ../..:/workspaces:cached
+    #    volumes:
+    #      - ../..:/workspaces:cached
 
     # Overrides default command so things don't shut down after the process ends.
     command: sleep infinity
@@ -40,7 +40,7 @@ services:
       - db
 
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: db
     ports:
       - "5432:5432"

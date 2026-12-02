@@ -2,7 +2,7 @@ name: fastapi-project-template
 
 services:
   dex:
-    image: ghcr.io/dexidp/dex:v2.46.0
+    image: ghcr.io/dexidp/dex:v2.46.1
     command: [ "dex", "serve", "/etc/dex/config.yaml" ]
     volumes:
       - ./.docker/dex/config.yaml:/etc/dex/config.yaml:ro,Z
@@ -21,7 +21,7 @@ services:
       - "10000:10000"
 
   garage:
-    image: docker.io/dxflrs/garage:v2.5.0
+    image: docker.io/dxflrs/garage:v2.6.0
     command: [ "/garage", "server", "--single-node", "--default-bucket" ]
     ports:
       - "3900:3900"
@@ -46,7 +46,7 @@ services:
           - garage
 
   rabbitmq:
-    image: docker.io/library/rabbitmq:4.4.0-management
+    image: docker.io/library/rabbitmq:4.4.1-management
     environment:
       RABBITMQ_ERLANG_COOKIE: 'secret_cookie'
       RABBITMQ_DEFAULT_USER: "guest"
@@ -68,7 +68,7 @@ services:
       common:
 
   valkey:
-    image: docker.io/valkey/valkey:9.1.3-alpine
+    image: docker.io/valkey/valkey:9.2.1-alpine
     command:
       - /bin/sh
       - -c
@@ -82,7 +82,7 @@ services:
       common:
 
   opa:
-    image: docker.io/openpolicyagent/opa:1.22.0
+    image: docker.io/openpolicyagent/opa:1.23.0
     ports:
       - "8181:8181"
     volumes:
@@ -98,7 +98,7 @@ services:
       common:
 
   db:
-    image: docker.io/library/postgres:18.6
+    image: docker.io/library/postgres:19.0
     ports:
       - "5432:5432"
     environment:

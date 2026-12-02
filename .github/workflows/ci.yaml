@@ -48,7 +48,7 @@ jobs:
 
       - run: uvx ruff format --diff ./src/ ./tests/
       - run: uvx ruff check --extend-select I ./src/ ./tests/
-      - run: uvx pyright ./src/ ./tests/
+      - run: uvx ty check ./src/ ./tests/
 
 
   ###########################################################
