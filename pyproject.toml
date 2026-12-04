@@ -26,18 +26,18 @@ dependencies = [
     "certifi==2026.11.20",
     "fastapi-commons==0.14.1",
     "fastapi-pagination==0.16.4",
-    "fastapi==0.165.0",
-    "granian==2.8.9; platform_system == 'Windows'",
-    "granian[uvloop]==2.8.9; platform_system != 'Windows'",
+    "fastapi==0.165.1",
+    "granian==2.8.10; platform_system == 'Windows'",
+    "granian[uvloop]==2.8.10; platform_system != 'Windows'",
     "msgpack==1.2.4",
-    "passlib[argon2]==1.9.5",
+    "passlib[argon2]==1.9.6",
     "pwdlib==0.4.2",
     "pydantic==2.14.4",
-    "pydantic-settings==2.16.3",
+    "pydantic-settings==2.16.4",
     "PyJWT==2.15.1",
     "python-dateutil==2.9.0.post0",
     "python3-commons[authn,authz,database]==0.32.1",
-    "scalar-fastapi==1.13.0",
+    "scalar-fastapi==1.13.2",
     "SQLAlchemy[asyncio]==2.1.9",
     "starlette==1.10.0",
     "uvloop==0.23.0; platform_system != 'Windows'",
@@ -149,15 +149,6 @@ inline-quotes = "single"
 exclude = ["*.pyi"]
 indent-style = "space"
 quote-style = "single"
-
-[tool.pyright]
-pythonVersion = "3.15"
-venvPath = "."
-venv = ".venv"
-reportMatchNotExhaustive = "error"
-reportUnnecessaryComparison = "error"
-reportMissingModuleSource = false
-#strict = ["src"]
 
 [tool.ty.rules]
 unknown-argument = "ignore"  # false positives for Pydantic model fields

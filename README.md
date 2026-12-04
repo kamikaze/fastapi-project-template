@@ -14,7 +14,7 @@ An idiomatic FastAPI project template with C and Rust extension modules built in
   the OIDC client with `oidc_lifespan`, so token verification needs a reachable `OIDC_AUTHORITY_URL`), with
   authorization through [Open Policy Agent](https://www.openpolicyagent.org/).
 - **API reference** UI by [Scalar](https://github.com/scalar/scalar), plus pagination through `fastapi-pagination`.
-- **Tooling**: `uv`, `ruff`, `pyright`, `pytest` and `pre-commit`.
+- **Tooling**: `uv`, `ruff`, `ty`, `pytest` and `pre-commit`.
 - **Deployment**: a hardened `Containerfile`, a Compose dev stack and a Helm chart.
 
 ## Project structure
@@ -159,7 +159,7 @@ Lint, format and type-check:
 ```bash
 uv run ruff format ./src/ ./tests/
 uv run ruff check --extend-select I ./src/ ./tests/
-uv run pyright ./src/ ./tests/
+uv run ty check ./src/ ./tests/
 ```
 
 Create a migration after you change the models:
